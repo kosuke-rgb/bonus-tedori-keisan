@@ -312,6 +312,17 @@ footer.site-footer a { color: var(--accent); }
   .ref-table th:first-child, .ref-table td:first-child { min-width: 5em; position: sticky; left: 0; z-index: 1; background: var(--bg); box-shadow: 1px 0 0 var(--line); }
   .ref-table tr.best td:first-child, .ref-table tr.total td:first-child, .ref-table tr.next td:first-child, .ref-table tr.highlight td:first-child { background: var(--best-bg, var(--bg)); }
 }
+/* スマホでは横長の早見表をカード表示に（2026-11-23） */
+@media (max-width: 600px) {
+  .ref-table table.stack, .ref-table table.stack tbody, .ref-table table.stack tr, .ref-table table.stack td { display: block; width: auto; }
+  .ref-table table.stack thead { display: none; }
+  .ref-table table.stack tr { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 0.6rem; padding: 0.35rem 0.7rem; }
+  .ref-table table.stack td { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; border: 0; padding: 0.22rem 0; text-align: right; position: static; box-shadow: none; min-width: 0; background: none; font-size: 0.86rem; white-space: normal; }
+  .ref-table table.stack td > span { text-align: right; white-space: nowrap; }
+  .ref-table table.stack td::before { content: attr(data-label); color: var(--muted); text-align: left; font-weight: 400; flex: 1 1 auto; }
+  .ref-table table.stack td:first-child { display: block; text-align: left; font-weight: 700; border-bottom: 1px solid var(--line); padding-bottom: 0.35rem; margin-bottom: 0.2rem; }
+  .ref-table table.stack td:first-child::before { content: none; }
+}
 </style>
 </head>
 <body>
@@ -431,24 +442,24 @@ footer.site-footer a { color: var(--accent); }
     <h2>ボーナスの手取り 早見表（5万〜150万円・2026年）</h2>
     <p>協会けんぽ東京都の料率で計算した手取りの目安です。前月の給与（社会保険料等控除後）と扶養の人数によって所得税の税率が変わるため、代表的な条件で並べています。</p>
     <div class="ref-table" style="overflow-x:auto">
-      <table>
+      <table class="stack">
         <thead><tr><th>賞与の額面</th><th class="num">前月25万円・扶養0人・40歳未満</th><th class="num">前月35万円・扶養0人・40歳未満</th><th class="num">前月35万円・扶養2人・40歳未満</th><th class="num">前月35万円・扶養0人・40〜64歳</th></tr></thead>
         <tbody>
-          <tr><td>5万円</td><td class="num nw">40,912円</td><td class="num nw">38,299円</td><td class="num nw">40,041円</td><td class="num nw">37,935円</td></tr>
-          <tr><td>10万円</td><td class="num nw">81,826円</td><td class="num nw">76,600円</td><td class="num nw">80,084円</td><td class="num nw">75,873円</td></tr>
-          <tr><td>15万円</td><td class="num nw">122,738円</td><td class="num nw">114,899円</td><td class="num nw">120,125円</td><td class="num nw">113,808円</td></tr>
-          <tr><td>20万円</td><td class="num nw">163,652円</td><td class="num nw">153,200円</td><td class="num nw">160,168円</td><td class="num nw">151,745円</td></tr>
-          <tr><td>25万円</td><td class="num nw">204,564円</td><td class="num nw">191,499円</td><td class="num nw">200,209円</td><td class="num nw">189,680円</td></tr>
-          <tr><td>30万円</td><td class="num nw">245,478円</td><td class="num nw">229,800円</td><td class="num nw">240,252円</td><td class="num nw">227,618円</td></tr>
-          <tr><td>40万円</td><td class="num nw">327,304円</td><td class="num nw">306,399円</td><td class="num nw">320,336円</td><td class="num nw">303,490円</td></tr>
-          <tr><td>50万円</td><td class="num nw">409,130円</td><td class="num nw">382,999円</td><td class="num nw">400,420円</td><td class="num nw">379,363円</td></tr>
-          <tr><td>60万円</td><td class="num nw">490,956円</td><td class="num nw">459,599円</td><td class="num nw">480,503円</td><td class="num nw">455,235円</td></tr>
-          <tr><td>70万円</td><td class="num nw">572,782円</td><td class="num nw">536,199円</td><td class="num nw">560,587円</td><td class="num nw">531,108円</td></tr>
-          <tr><td>80万円</td><td class="num nw">654,608円</td><td class="num nw">612,799円</td><td class="num nw">640,671円</td><td class="num nw">606,980円</td></tr>
-          <tr><td>90万円</td><td class="num nw">736,433円</td><td class="num nw">689,399円</td><td class="num nw">720,755円</td><td class="num nw">682,853円</td></tr>
-          <tr><td>100万円</td><td class="num nw">818,259円</td><td class="num nw">765,998円</td><td class="num nw">800,839円</td><td class="num nw">758,725円</td></tr>
-          <tr><td>120万円</td><td class="num nw">981,911円</td><td class="num nw">919,198円</td><td class="num nw">961,007円</td><td class="num nw">910,471円</td></tr>
-          <tr><td>150万円</td><td class="num nw">1,227,389円</td><td class="num nw">1,148,998円</td><td class="num nw">1,201,259円</td><td class="num nw">1,138,088円</td></tr>
+          <tr><td data-label="賞与の額面">5万円</td><td class="num nw" data-label="前月25万円・扶養0人・40歳未満"><span>40,912円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40歳未満"><span>38,299円</span></td><td class="num nw" data-label="前月35万円・扶養2人・40歳未満"><span>40,041円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40〜64歳"><span>37,935円</span></td></tr>
+          <tr><td data-label="賞与の額面">10万円</td><td class="num nw" data-label="前月25万円・扶養0人・40歳未満"><span>81,826円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40歳未満"><span>76,600円</span></td><td class="num nw" data-label="前月35万円・扶養2人・40歳未満"><span>80,084円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40〜64歳"><span>75,873円</span></td></tr>
+          <tr><td data-label="賞与の額面">15万円</td><td class="num nw" data-label="前月25万円・扶養0人・40歳未満"><span>122,738円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40歳未満"><span>114,899円</span></td><td class="num nw" data-label="前月35万円・扶養2人・40歳未満"><span>120,125円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40〜64歳"><span>113,808円</span></td></tr>
+          <tr><td data-label="賞与の額面">20万円</td><td class="num nw" data-label="前月25万円・扶養0人・40歳未満"><span>163,652円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40歳未満"><span>153,200円</span></td><td class="num nw" data-label="前月35万円・扶養2人・40歳未満"><span>160,168円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40〜64歳"><span>151,745円</span></td></tr>
+          <tr><td data-label="賞与の額面">25万円</td><td class="num nw" data-label="前月25万円・扶養0人・40歳未満"><span>204,564円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40歳未満"><span>191,499円</span></td><td class="num nw" data-label="前月35万円・扶養2人・40歳未満"><span>200,209円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40〜64歳"><span>189,680円</span></td></tr>
+          <tr><td data-label="賞与の額面">30万円</td><td class="num nw" data-label="前月25万円・扶養0人・40歳未満"><span>245,478円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40歳未満"><span>229,800円</span></td><td class="num nw" data-label="前月35万円・扶養2人・40歳未満"><span>240,252円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40〜64歳"><span>227,618円</span></td></tr>
+          <tr><td data-label="賞与の額面">40万円</td><td class="num nw" data-label="前月25万円・扶養0人・40歳未満"><span>327,304円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40歳未満"><span>306,399円</span></td><td class="num nw" data-label="前月35万円・扶養2人・40歳未満"><span>320,336円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40〜64歳"><span>303,490円</span></td></tr>
+          <tr><td data-label="賞与の額面">50万円</td><td class="num nw" data-label="前月25万円・扶養0人・40歳未満"><span>409,130円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40歳未満"><span>382,999円</span></td><td class="num nw" data-label="前月35万円・扶養2人・40歳未満"><span>400,420円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40〜64歳"><span>379,363円</span></td></tr>
+          <tr><td data-label="賞与の額面">60万円</td><td class="num nw" data-label="前月25万円・扶養0人・40歳未満"><span>490,956円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40歳未満"><span>459,599円</span></td><td class="num nw" data-label="前月35万円・扶養2人・40歳未満"><span>480,503円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40〜64歳"><span>455,235円</span></td></tr>
+          <tr><td data-label="賞与の額面">70万円</td><td class="num nw" data-label="前月25万円・扶養0人・40歳未満"><span>572,782円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40歳未満"><span>536,199円</span></td><td class="num nw" data-label="前月35万円・扶養2人・40歳未満"><span>560,587円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40〜64歳"><span>531,108円</span></td></tr>
+          <tr><td data-label="賞与の額面">80万円</td><td class="num nw" data-label="前月25万円・扶養0人・40歳未満"><span>654,608円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40歳未満"><span>612,799円</span></td><td class="num nw" data-label="前月35万円・扶養2人・40歳未満"><span>640,671円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40〜64歳"><span>606,980円</span></td></tr>
+          <tr><td data-label="賞与の額面">90万円</td><td class="num nw" data-label="前月25万円・扶養0人・40歳未満"><span>736,433円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40歳未満"><span>689,399円</span></td><td class="num nw" data-label="前月35万円・扶養2人・40歳未満"><span>720,755円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40〜64歳"><span>682,853円</span></td></tr>
+          <tr><td data-label="賞与の額面">100万円</td><td class="num nw" data-label="前月25万円・扶養0人・40歳未満"><span>818,259円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40歳未満"><span>765,998円</span></td><td class="num nw" data-label="前月35万円・扶養2人・40歳未満"><span>800,839円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40〜64歳"><span>758,725円</span></td></tr>
+          <tr><td data-label="賞与の額面">120万円</td><td class="num nw" data-label="前月25万円・扶養0人・40歳未満"><span>981,911円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40歳未満"><span>919,198円</span></td><td class="num nw" data-label="前月35万円・扶養2人・40歳未満"><span>961,007円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40〜64歳"><span>910,471円</span></td></tr>
+          <tr><td data-label="賞与の額面">150万円</td><td class="num nw" data-label="前月25万円・扶養0人・40歳未満"><span>1,227,389円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40歳未満"><span>1,148,998円</span></td><td class="num nw" data-label="前月35万円・扶養2人・40歳未満"><span>1,201,259円</span></td><td class="num nw" data-label="前月35万円・扶養0人・40〜64歳"><span>1,138,088円</span></td></tr>
         </tbody>
       </table>
     </div>
